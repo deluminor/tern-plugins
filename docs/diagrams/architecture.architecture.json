@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Knowledge for Tern",
+    "output": "docs/diagrams/architecture.archify.html",
+    "quality_profile": "showcase",
+    "locale": "en",
+    "repository": { "url": "https://github.com/deluminor/tern-plugins", "provider": "github", "revision": "5a77fda4fcfad595a119de7757137530916c81f6" }
+  },
+  "components": [
+    { "id": "you", "type": "external", "label": "You", "sublabel": "keys, clicks, scroll", "pos": [40, 200], "size": [140, 68] },
+    { "id": "host", "type": "frontend", "label": "host.luau", "sublabel": "block lifecycle", "tag": "Luau", "pos": [280, 200], "size": [140, 68],
+      "sources": [{ "path": "plugins/knowledge/host.luau", "line": 144, "end_line": 170 }, { "path": "plugins/knowledge/src/bridge.luau", "line": 88, "end_line": 120 }] },
+    { "id": "window", "type": "frontend", "label": "window.luau", "sublabel": "claims page links", "tag": "Luau", "pos": [280, 360], "size": [140, 68],
+      "sources": [{ "path": "plugins/knowledge/window.luau", "line": 67, "end_line": 78 }, { "path": "plugins/knowledge/src/link.luau", "line": 1, "end_line": 52 }] },
+    { "id": "protocol", "type": "backend", "label": "protocol/", "sublabel": "request router", "tag": "Rust helper", "pos": [520, 200], "size": [140, 68],
+      "sources": [{ "path": "crates/knowledge-helper/src/protocol/mod.rs", "line": 88, "end_line": 144 }, { "path": "crates/knowledge-helper/src/protocol/server.rs", "line": 63, "end_line": 126 }] },
+    { "id": "app", "type": "backend", "label": "app/ + view/", "sublabel": "pane state, views", "tag": "Rust helper", "pos": [760, 200], "size": [140, 68],
+      "sources": [{ "path": "crates/knowledge-helper/src/view/mod.rs", "line": 18, "end_line": 105 }, { "path": "crates/knowledge-helper/src/app/doc.rs", "line": 50, "end_line": 62 }] },
+    { "id": "markdown", "type": "backend", "label": "markdown/", "sublabel": "callouts, links", "tag": "Rust helper", "pos": [760, 40], "size": [140, 68],
+      "sources": [{ "path": "crates/knowledge-helper/src/markdown/mod.rs", "line": 58, "end_line": 76 }] },
+    { "id": "engine", "type": "backend", "label": "engine/", "sublabel": "scan, watch, save", "tag": "Rust helper", "pos": [760, 360], "size": [140, 68],
+      "sources": [{ "path": "crates/knowledge-helper/src/engine/scan.rs", "line": 151, "end_line": 203 }, { "path": "crates/knowledge-helper/src/engine/documents.rs", "line": 118, "end_line": 148 }, { "path": "crates/knowledge-helper/src/engine/watch.rs", "line": 30, "end_line": 70 }] },
+    { "id": "vault", "type": "database", "label": "Your vault", "sublabel": "Markdown files", "tag": "local disk", "pos": [520, 360], "size": [140, 68],
+      "sources": [{ "path": "crates/knowledge-helper/src/engine/documents.rs", "line": 41, "end_line": 60 }] },
+    { "id": "graph", "type": "backend", "label": "graph/", "sublabel": "3D force layout", "tag": "Rust helper", "pos": [1000, 200], "size": [140, 68],
+      "sources": [{ "path": "crates/knowledge-helper/src/graph/projection.rs", "line": 114, "end_line": 192 }, { "path": "crates/knowledge-helper/src/graph/layout.rs", "line": 113, "end_line": 153 }, { "path": "crates/knowledge-helper/src/app/graph.rs", "line": 1, "end_line": 30 }] },
+    { "id": "data", "type": "database", "label": "Plugin data", "sublabel": "graph/ page files", "tag": "local disk", "pos": [1000, 360], "size": [140, 68],
+      "sources": [{ "path": "crates/knowledge-helper/src/graph/page.rs", "line": 88, "end_line": 145 }] },
+    { "id": "page", "type": "frontend", "label": "Graph page", "sublabel": "WebGL2 in a web node", "tag": "plain JS", "pos": [1000, 520], "size": [140, 68],
+      "sources": [{ "path": "plugins/knowledge/web/main.js", "line": 40, "end_line": 146 }, { "path": "plugins/knowledge/web/gl.js", "line": 60, "end_line": 116 }] }
+  ],
+  "boundaries": [
+    { "kind": "region", "label": "Tern plugin (Luau)", "wraps": ["host", "window"] }
+  ],
+  "connections": [
+    { "id": "input", "from": "you", "to": "host", "label": "keys, clicks", "variant": "emphasis" },
+    { "id": "stdio", "from": "host", "to": "protocol", "label": "JSON lines", "variant": "emphasis" },
+    { "id": "dispatch", "from": "protocol", "to": "app", "label": "requests", "variant": "emphasis" },
+    { "id": "render-note", "from": "app", "to": "markdown", "label": "render note" },
+    { "id": "vault-io", "from": "app", "to": "engine", "label": "scan, save" },
+    { "id": "files", "from": "engine", "to": "vault", "label": "read, write" },
+    { "id": "project", "from": "app", "to": "graph", "label": "notes, links" },
+    { "id": "publish", "from": "graph", "to": "data", "label": "publish" },
+    { "id": "load", "from": "data", "to": "page", "label": "loads data" },
+    { "id": "click", "from": "page", "to": "window", "label": "tern-knowledge: link", "variant": "dashed" },
+    { "id": "action", "from": "window", "to": "host", "label": "action", "variant": "dashed" }
+  ],
+  "cards": [
+    { "dot": "emerald", "title": "Local only", "items": ["The helper links no network crates", "Remote images are never fetched", "Paths cannot escape the vault"] },
+    { "dot": "violet", "title": "Graph page", "items": ["Notes and links: two instanced WebGL2 draws", "Selection travels in the URL hash, no reload"] },
+    { "dot": "amber", "title": "Link bridge", "items": ["A clicked note opens tern-knowledge:open?p=…", "window.luau types it into the pane between private-use marks", "host.luau collects it as an action"] }
+  ]
+}
