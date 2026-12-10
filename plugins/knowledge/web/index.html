@@ -1,0 +1,143 @@
+<!doctype html>
+<html>
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Knowledge graph</title>
+		<style>
+			:root {
+				color-scheme: light dark;
+				--bg: 248, 248, 250;
+				--ink: 28, 28, 36;
+				--floating: 255, 255, 255;
+			}
+			@media (prefers-color-scheme: dark) {
+				:root {
+					--bg: 18, 17, 24;
+					--ink: 226, 223, 240;
+					--floating: 34, 33, 44;
+				}
+			}
+			html,
+			body {
+				margin: 0;
+				height: 100%;
+				overflow: hidden;
+				background: rgb(var(--bg));
+				font: 12px -apple-system, "SF Pro Text", system-ui, sans-serif;
+				user-select: none;
+				-webkit-user-select: none;
+			}
+			#graph,
+			#labels {
+				position: absolute;
+				inset: 0;
+				width: 100%;
+				height: 100%;
+				display: block;
+				touch-action: none;
+			}
+			#labels {
+				pointer-events: none;
+			}
+			.controls {
+				position: absolute;
+				top: 12px;
+				right: 12px;
+				display: flex;
+				gap: 6px;
+			}
+			.controls button {
+				height: 28px;
+				padding: 0 10px;
+				display: flex;
+				align-items: center;
+				gap: 6px;
+				border-radius: 6px;
+				border: 1px solid rgba(var(--ink), 0.1);
+				background: rgba(var(--floating), 0.85);
+				color: rgba(var(--ink), 0.7);
+				font: inherit;
+				cursor: pointer;
+			}
+			.controls button:hover {
+				background: rgba(var(--ink), 0.1);
+				color: rgb(var(--ink));
+			}
+			.controls button.on {
+				border-color: rgba(var(--ink), 0.5);
+				color: rgb(var(--ink));
+			}
+			.controls svg {
+				width: 13px;
+				height: 13px;
+				stroke: currentColor;
+				fill: none;
+				stroke-width: 1.6;
+				stroke-linecap: round;
+				stroke-linejoin: round;
+				opacity: 0.8;
+			}
+			.hint {
+				position: absolute;
+				left: 12px;
+				bottom: 12px;
+				display: flex;
+				flex-direction: column;
+				gap: 2px;
+				pointer-events: none;
+			}
+			.hint .title {
+				color: rgba(var(--ink), 0.7);
+			}
+			.hint .keys {
+				font-size: 10px;
+				color: rgba(var(--ink), 0.4);
+			}
+			#notice {
+				position: absolute;
+				inset: 0;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				color: rgba(var(--ink), 0.55);
+				pointer-events: none;
+			}
+			#notice[hidden] {
+				display: none;
+			}
+		</style>
+	</head>
+	<body>
+		<canvas id="graph" aria-label="Knowledge graph" role="application"></canvas>
+		<canvas id="labels" aria-hidden="true"></canvas>
+		<div id="notice" hidden></div>
+		<div class="controls">
+			<button id="scope" type="button" aria-label="Toggle neighborhood">
+				<svg viewBox="0 0 16 16"><circle cx="4" cy="8" r="2" /><circle cx="12" cy="4" r="2" /><circle cx="12" cy="12" r="2" /><path d="M5.8 7.1 10.2 4.9M5.8 8.9l4.4 2.2" /></svg>
+				<span>All notes</span>
+			</button>
+			<button id="fit" type="button" aria-label="Fit the graph">
+				<svg viewBox="0 0 16 16"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4" /></svg>
+				<span>Fit</span>
+			</button>
+		</div>
+		<div class="hint">
+			<div class="title">Explore connections</div>
+			<div class="keys">Drag to orbit · Drag a note to move it · Scroll to zoom · Click a note to open it</div>
+		</div>
+		<script src="camera.js"></script>
+		<script src="octree.js"></script>
+		<script src="simulation.js"></script>
+		<script src="emphasis.js"></script>
+		<script src="labels.js"></script>
+		<script src="model.js"></script>
+		<script src="frame.js"></script>
+		<script src="shaders.js"></script>
+		<script src="gl.js"></script>
+		<script src="paint.js"></script>
+		<script src="view.js"></script>
+		<script src="input.js"></script>
+		<script src="main.js"></script>
+	</body>
+</html>
