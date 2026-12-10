@@ -1,0 +1,18 @@
+tern-plugins
+Copyright (c) 2026 Erik K. (deluminor)
+
+The Knowledge plugin (plugins/knowledge, crates/knowledge-helper)
+ports code from MOLFAR (crates/molfar-core/src/knowledge and
+crates/molfar-gpui/src/knowledge), Copyright (c) 2026 Nick and
+Copyright (c) 2026 Erik K. (deluminor), distributed under the MIT License.
+MOLFAR is derived from MonoCode (https://github.com/hardbeat920/monocode),
+also MIT licensed. The MIT copyright and permission notice is retained in
+LICENSE.
+
+Rust dependencies keep their own licenses, including pulldown-cmark (MIT),
+serde-saphyr (MIT OR Apache-2.0), sha2 (MIT OR Apache-2.0), uuid
+(Apache-2.0 OR MIT), notify (CC0-1.0) and libc (MIT OR Apache-2.0).
+
+The plugin is written against the Tern plugin API declared by
+`tern plugin types` (stencil-hq/tern-sdk, MIT, Copyright (c) 2026 Stencil
+Labs, Inc.); no SDK source is included.

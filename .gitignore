@@ -1,0 +1,5 @@
+/target
+/plugins/knowledge/bin/
+/docs/specs/
+.DS_Store
+node_modules/
