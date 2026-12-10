@@ -1,0 +1,15 @@
+schema = 1
+id = "knowledge"
+name = "Knowledge"
+version = "0.1.0"
+description = "Browse, edit and graph a Markdown vault: notes, backlinks, tasks and a 3D link graph."
+icon = "brain"
+host = "host.luau"
+window = "window.luau"
+styles = ["styles/shell.css", "styles/document.css", "styles/markdown.css"]
+
+[[blocks]]
+id = "knowledge"
+title = "Knowledge"
+icon = "brain"
+palette = true

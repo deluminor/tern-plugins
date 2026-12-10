@@ -1,0 +1,64 @@
+[data-surface="plugin.knowledge.knowledge"] .kn-doc-bar {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	padding: 8px 10px;
+	border-radius: var(--r-card);
+	background: linear-gradient(180deg, var(--raise), var(--card));
+	box-shadow:
+		inset 0 1px 0 var(--glass-hi, transparent),
+		0 0 0 1px var(--l1),
+		0 8px 20px -10px rgb(0 0 0 / 35%);
+}
+
+[data-surface="plugin.knowledge.knowledge"] .kn-doc-title {
+	display: flex;
+	flex-direction: column;
+	flex: 1 1 auto;
+	min-width: 0;
+	gap: 2px;
+}
+
+[data-surface="plugin.knowledge.knowledge"] .kn-props {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	padding: 8px 10px;
+	border-radius: var(--r-card);
+	background: var(--l1);
+	box-shadow: inset 0 0 0 1px var(--l1), inset 0 2px 6px rgb(0 0 0 / 10%);
+}
+
+[data-surface="plugin.knowledge.knowledge"] .kn-prop {
+	display: grid;
+	grid-template-columns: 14ch minmax(0, 1fr);
+	gap: 12px;
+	align-items: baseline;
+}
+
+[data-surface="plugin.knowledge.knowledge"] .kn-prop-chips,
+[data-surface="plugin.knowledge.knowledge"] .kn-rel-chips {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px;
+}
+
+[data-surface="plugin.knowledge.knowledge"] .kn-relations {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	padding-top: 6px;
+	border-top: 1px solid var(--l1);
+	flex: none;
+}
+
+[data-surface="plugin.knowledge.knowledge"] .kn-rel-section {
+	display: grid;
+	grid-template-columns: 10ch 1fr;
+	gap: 8px;
+	align-items: start;
+}
+
+[data-surface="plugin.knowledge.knowledge"] .kn-rel-chips .sf-badge[data-tone="muted"] {
+	opacity: 0.6;
+}

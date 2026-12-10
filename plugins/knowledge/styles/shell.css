@@ -1,0 +1,262 @@
+[data-surface="plugin.knowledge.knowledge"][data-role="knowledge.shell"] {
+	display: flex;
+	flex-direction: column;
+	height: 100%;
+	min-height: 0;
+}
+
+[data-surface="plugin.knowledge.knowledge"] .kn-toolbar {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	padding: 6px 10px;
+	border-bottom: 1px solid var(--l1);
+	flex: none;
+}
+
+[data-surface="plugin.knowledge.knowledge"] .kn-vault {
+	display: inline-flex;
+	align-items: center;
+	max-width: 24ch;
+	padding: 2px 8px;
+	border-radius: var(--r-ctl);
+	background: var(--l1);
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+[data-surface="plugin.knowledge.knowledge"] .kn-count {
+	color: var(--t3);
+	white-space: nowrap;
+	padding: 0 4px;
+}
+
+[data-surface="plugin.knowledge.knowledge"] .sf-tabs[data-id="main.tabs"] {
+	margin: 6px 10px 0;
+	align-self: flex-start;
+}
+
+[data-surface="plugin.knowledge.knowledge"] .sf-split[data-role="knowledge.body"],
+[data-surface="plugin.knowledge.knowledge"] .kn-body {
+	flex: 1 1 0;
+	min-height: 0;
+	/* The split sizes itself to its tallest pane inline; a zero basis keeps it inside the block so panes scroll. */
+	height: 0 !important;
+}
+
+[data-surface="plugin.knowledge.knowledge"] .kn-narrow {
+	display: flex;
+	flex-direction: column;
+	padding: 8px 10px;
+	animation: kn-slide 0.18s ease-out;
+}
+
+[data-surface="plugin.knowledge.knowledge"] .kn-pane {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	min-height: 0;
+	height: 100%;
+}
+
+[data-surface="plugin.knowledge.knowledge"] .kn-pane-head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding-bottom: 4px;
+	border-bottom: 1px solid var(--l1);
+}
+
+[data-surface="plugin.knowledge.knowledge"] .sf-item[data-role^="knowledge.depth-"] {
+	padding-left: calc(6px + var(--kn-depth, 0) * 14px);
+}
+[data-surface="plugin.knowledge.knowledge"] .sf-item[data-role="knowledge.depth-1"] { --kn-depth: 1; }
+[data-surface="plugin.knowledge.knowledge"] .sf-item[data-role="knowledge.depth-2"] { --kn-depth: 2; }
+[data-surface="plugin.knowledge.knowledge"] .sf-item[data-role="knowledge.depth-3"] { --kn-depth: 3; }
+[data-surface="plugin.knowledge.knowledge"] .sf-item[data-role="knowledge.depth-4"] { --kn-depth: 4; }
+[data-surface="plugin.knowledge.knowledge"] .sf-item[data-role="knowledge.depth-5"] { --kn-depth: 5; }
+[data-surface="plugin.knowledge.knowledge"] .sf-item[data-role="knowledge.depth-6"] { --kn-depth: 6; }
+[data-surface="plugin.knowledge.knowledge"] .sf-item[data-role="knowledge.depth-7"] { --kn-depth: 7; }
+[data-surface="plugin.knowledge.knowledge"] .sf-item[data-role="knowledge.depth-8"] { --kn-depth: 8; }
+[data-surface="plugin.knowledge.knowledge"] .sf-item[data-role="knowledge.depth-9"] { --kn-depth: 9; }
+[data-surface="plugin.knowledge.knowledge"] .sf-item[data-role="knowledge.depth-10"] { --kn-depth: 10; }
+[data-surface="plugin.knowledge.knowledge"] .sf-item[data-role="knowledge.depth-11"] { --kn-depth: 11; }
+[data-surface="plugin.knowledge.knowledge"] .sf-item[data-role="knowledge.depth-12"] { --kn-depth: 12; }
+
+[data-surface="plugin.knowledge.knowledge"] .sf-item[data-mark="pick"] {
+	box-shadow: inset 0 0 0 1px rgb(from var(--accent) r g b / 45%);
+	border-radius: var(--r-ctl);
+}
+
+[data-surface="plugin.knowledge.knowledge"] .kn-footer {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+	padding: 4px 10px;
+	border-top: 1px solid var(--l1);
+	color: var(--t3);
+	white-space: nowrap;
+	overflow: hidden;
+	flex: none;
+}
+
+[data-surface="plugin.knowledge.knowledge"] .kn-foot-item {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	min-width: 0;
+}
+
+[data-surface="plugin.knowledge.knowledge"] .kn-root {
+	flex: 0 1 auto;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+[data-surface="plugin.knowledge.knowledge"] .kn-dot {
+	width: 7px;
+	height: 7px;
+	border-radius: 50%;
+	background: var(--tc, var(--ok));
+	flex: none;
+}
+
+[data-surface="plugin.knowledge.knowledge"] .kn-state {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	padding: 24px;
+}
+
+[data-surface="plugin.knowledge.knowledge"] .kn-hero {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	max-width: 72ch;
+	width: 100%;
+}
+
+[data-surface="plugin.knowledge.knowledge"] .kn-hero > .sf-empty {
+	flex: 1 0 100%;
+}
+
+[data-surface="plugin.knowledge.knowledge"] .kn-waiting,
+[data-surface="plugin.knowledge.knowledge"] .kn-scan {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 10px;
+	width: 100%;
+	max-width: 72ch;
+}
+
+[data-surface="plugin.knowledge.knowledge"] .kn-foot-actions {
+	display: flex;
+	justify-content: flex-end;
+	gap: 8px;
+}
+
+[data-surface="plugin.knowledge.knowledge"] .sf-input.focused,
+[data-surface="plugin.knowledge.knowledge"] .sf-editor.focused {
+	box-shadow: 0 0 0 2px rgb(from var(--accent) r g b / 35%);
+}
+
+@keyframes kn-slide {
+	from { opacity: 0; transform: translate3d(0, 6px, 0); }
+	to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+[data-surface="plugin.knowledge.knowledge"].sf-still .kn-narrow,
+[data-surface="plugin.knowledge.knowledge"].sf-paused .kn-narrow {
+	animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	[data-surface="plugin.knowledge.knowledge"] .kn-narrow {
+		animation: none;
+	}
+}
+
+[data-surface="plugin.knowledge.knowledge"] .kn-tree .sf-item {
+	border-radius: var(--r-ctl);
+	transition-property: transform, box-shadow, background-color;
+	transition-duration: 160ms;
+	transition-timing-function: var(--ease);
+}
+
+[data-surface="plugin.knowledge.knowledge"] .kn-tree .sf-item:hover {
+	transform: translate3d(0, -1px, 0);
+	box-shadow: 0 0 0 1px var(--l2), 0 3px 10px rgb(0 0 0 / 16%);
+}
+
+[data-surface="plugin.knowledge.knowledge"] .kn-tree .sf-item.sel {
+	box-shadow:
+		0 0 0 1px rgb(from var(--accent) r g b / 40%),
+		0 6px 16px -4px rgb(from var(--accent) r g b / 35%);
+}
+
+[data-surface="plugin.knowledge.knowledge"] .kn-note.kn-in-a {
+	animation: kn-doc-in-a 300ms var(--out) both;
+}
+
+[data-surface="plugin.knowledge.knowledge"] .kn-note.kn-in-b {
+	animation: kn-doc-in-b 300ms var(--out) both;
+}
+
+/* Two identical keyframes: switching the name per note is what replays the entrance. */
+@keyframes kn-doc-in-a {
+	from { opacity: 0; transform: perspective(1000px) rotateX(7deg) translate3d(0, 12px, -40px); }
+	to { opacity: 1; transform: perspective(1000px) rotateX(0deg) translate3d(0, 0, 0); }
+}
+
+@keyframes kn-doc-in-b {
+	from { opacity: 0; transform: perspective(1000px) rotateX(7deg) translate3d(0, 12px, -40px); }
+	to { opacity: 1; transform: perspective(1000px) rotateX(0deg) translate3d(0, 0, 0); }
+}
+
+[data-surface="plugin.knowledge.knowledge"].sf-still .kn-note,
+[data-surface="plugin.knowledge.knowledge"].sf-still .kn-tree .sf-item {
+	animation: none;
+	transition-duration: 0s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	[data-surface="plugin.knowledge.knowledge"] .kn-note,
+	[data-surface="plugin.knowledge.knowledge"] .kn-tree .sf-item {
+		animation: none;
+		transition-duration: 0s;
+	}
+
+	[data-surface="plugin.knowledge.knowledge"] .kn-tree .sf-item:hover {
+		transform: none;
+	}
+}
+
+[data-surface="plugin.knowledge.knowledge"] .kn-graph {
+	display: flex;
+	flex-direction: column;
+	min-height: 0;
+}
+
+/* The web node sizes itself to 16:10 of its width; the graph instead fills its pane. */
+[data-surface="plugin.knowledge.knowledge"] .kn-graph > .sf-web {
+	flex: 1 1 0;
+	min-height: 0;
+	display: flex;
+	flex-direction: column;
+}
+
+[data-surface="plugin.knowledge.knowledge"] .kn-graph > .sf-web > .sf-web-box {
+	flex: 1 1 0;
+	min-height: 0;
+	height: auto !important;
+	border-radius: var(--r-card);
+}
+
+[data-surface="plugin.knowledge.knowledge"] .kn-graph > .sf-web .sf-web-sizer,
+[data-surface="plugin.knowledge.knowledge"] .kn-graph > .sf-web > .sf-web-cap {
+	display: none;
+}
